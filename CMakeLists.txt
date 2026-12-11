@@ -171,6 +171,7 @@ target_link_libraries(implot PUBLIC imgui)
 add_library(quant STATIC
     src/data/csv_parser.cpp
     src/data/data_fetcher.cpp
+    src/data/market_dataset.cpp
     src/engine/backtest.cpp
     src/engine/event.cpp
     src/engine/portfolio.cpp
@@ -225,3 +226,7 @@ set_target_properties(quant_sim PROPERTIES OUTPUT_NAME main)
 
 add_executable(test_parser tests/test_parser.cpp)
 target_link_libraries(test_parser PRIVATE quant)
+
+add_executable(test_market_dataset tests/test_market_dataset.cpp)
+target_link_libraries(test_market_dataset PRIVATE quant)
+target_compile_options(test_market_dataset PRIVATE -Wall -Wextra -Wpedantic)
