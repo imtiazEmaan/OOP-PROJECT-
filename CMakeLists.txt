@@ -222,3 +222,6 @@ target_include_directories(quant_sim PRIVATE src)
 # Output stays named main.exe on purpose: .vscode/launch.json debugs
 # ${workspaceFolder}/build/main.exe, so F5 keeps working untouched.
 set_target_properties(quant_sim PROPERTIES OUTPUT_NAME main)
+
+add_executable(test_parser tests/test_parser.cpp)
+target_link_libraries(test_parser PRIVATE quant)
